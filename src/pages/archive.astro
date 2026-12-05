@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Entry from '../components/Entry.astro';
+import { getPosts } from '../lib/content.js';
+const posts = await getPosts();
+const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))];
+---
+
+<Layout title="Archive">
+  <section class="hero">
+    <span class="eyebrow">The collected writing</span>
+    <h1>Archive.</h1>
+    <p>All the entries, gathered by year.</p>
+  </section>
+  {years.map((year) => (
+    <section aria-label={year}>
+      <h2 class="label">{year}</h2>
+      {posts
+        .filter((post) => post.date.startsWith(year))
+        .map((post) => (
+          <Entry post={post} />
+        ))}
+    </section>
+  ))}
+  {!posts.length && <p class="empty">No entries yet.</p>}
+</Layout>

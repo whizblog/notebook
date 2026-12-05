@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Entry from '../../components/Entry.astro';
+import { getPosts, topicTags } from '../../lib/content.js';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return [...new Set(posts.flatMap(topicTags))].map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((p) => topicTags(p).includes(tag)) },
+  }));
+}
+const { tag, posts } = Astro.props;
+---
+
+<Layout title={`Tagged: ${tag}`}>
+  <section class="hero">
+    <span class="eyebrow">Collected by topic</span>
+    <h1>{tag}.</h1>
+    <p>
+      {posts.length} {posts.length === 1 ? 'entry' : 'entries'} in this
+      collection.
+    </p>
+  </section>
+  {posts.map((post) => (
+    <Entry post={post} />
+  ))}
+</Layout>

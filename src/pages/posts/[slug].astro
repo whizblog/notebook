@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, formatDate, topicTags } from '../../lib/content.js';
+import { renderMarkdown } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, posts },
+  }));
+}
+const { post, posts } = Astro.props;
+const siblings = posts
+  .filter(
+    (p) => post.metadata.series && p.metadata.series === post.metadata.series,
+  )
+  .sort((a, b) => a.metadata.order - b.metadata.order);
+const index = siblings.findIndex((p) => p.slug === post.slug);
+const previous = siblings[index - 1];
+const next = siblings[index + 1];
+---
+
+<Layout title={post.title} description={post.summary}>
+  <article class="article">
+    <a class="label" href="/">
+      ← All writing
+    </a>
+    <h1>{post.title}</h1>
+    <p class="dek">{post.summary}</p>
+    <div class="meta">
+      <time datetime={post.date}>{formatDate(post.date)}</time>
+      {post.metadata.minutes && ` · ${post.metadata.minutes} min read`}
+      {post.metadata.series && ` · ${post.metadata.series}`}
+    </div>
+    <div class="prose" set:html={renderMarkdown(post.content)} />
+    <div class="tags">
+      {topicTags(post).map((tag) => (
+        <a href={`/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
+      ))}
+    </div>
+    {(previous || next) && (
+      <nav class="article-nav" aria-label="Series navigation">
+        <span>
+          {previous && (
+            <a href={`/posts/${previous.slug}/`}>← {previous.title}</a>
+          )}
+        </span>
+        <span>
+          {next && <a href={`/posts/${next.slug}/`}>{next.title} →</a>}
+        </span>
+      </nav>
+    )}
+  </article>
+</Layout>

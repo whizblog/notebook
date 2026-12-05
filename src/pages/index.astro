@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Entry from '../components/Entry.astro';
+import { getPosts } from '../lib/content.js';
+const posts = await getPosts();
+---
+
+<Layout>
+  <section class="hero">
+    <span class="eyebrow">Field notes / independent publishing</span>
+    <h1>
+      A few words.<span class="intro-line">A little perspective.</span>
+    </h1>
+    <p>
+      Notes on making, noticing, and living with a little more intention. An
+      independent corner of the internet, powered by Whiz.
+    </p>
+    <div class="summary">
+      <span>{posts.length} entries</span>
+      <span>Markdown → Whiz → Notebook</span>
+    </div>
+  </section>
+  <section aria-label="Latest writing">
+    {posts.length ? (
+      posts.map((post) => <Entry post={post} />)
+    ) : (
+      <p class="empty">
+        No published entries yet. Publish a post with this starter's tag and
+        metadata, then rebuild.
+      </p>
+    )}
+  </section>
+</Layout>

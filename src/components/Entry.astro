@@ -1,0 +1,27 @@
+---
+import { topicTags, formatDate } from '../lib/content.js';
+const { post } = Astro.props;
+---
+
+<article class="entry">
+  <div class="meta">
+    <time datetime={post.date}>{formatDate(post.date)}</time>
+    {post.metadata.minutes && (
+      <>
+        <br />
+        {post.metadata.minutes} min read
+      </>
+    )}
+  </div>
+  <div>
+    <h2>
+      <a href={`/posts/${post.slug}/`}>{post.title}</a>
+    </h2>
+    <p>{post.summary}</p>
+    <div class="tags">
+      {topicTags(post).map((tag) => (
+        <a href={`/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
+      ))}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "notebook-small-beginnings",
+    "title": "A place for small beginnings",
+    "summary": "An independent notebook for ideas that deserve a little room.",
+    "content": "## Start with a sentence\n\nSome ideas arrive fully formed. Most arrive as a sentence you nearly forget to write down. This notebook makes space for both.\n\nThere is no publishing schedule here. Just observations, things made, and questions worth returning to.\n\n> A useful notebook is a conversation with your future self.\n\n## A little less machinery\n\nThe words live in Whiz. This website reads them at build time and sends ordinary HTML to your browser. You can change the design without moving the writing.\n\nTry editing this entry in Whiz, then rebuild the site. The same words get a new home.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-28T09:00:00Z",
+    "tags": ["starter-notebook", "notes", "writing"],
+    "metadata": {
+      "starter": "notebook"
+    }
+  },
+  {
+    "slug": "notebook-noticing",
+    "title": "The practice of noticing",
+    "summary": "A walk, a closed book, and an unexpectedly useful question.",
+    "content": "## Take the long way\n\nOn a short walk, I noticed three things I had passed a hundred times: a hand-painted sign, a tree growing around a fence, and a bench facing away from the view.\n\nNone of them needed a photograph. Writing them down was enough.\n\n### A small exercise\n\n1. Leave your phone in your pocket.\n2. Find something ordinary you have stopped seeing.\n3. Describe it in one paragraph.\n\nThe point is to pay attention before you decide what it means.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-25T15:00:00Z",
+    "tags": ["starter-notebook", "field-notes"],
+    "metadata": {
+      "starter": "notebook"
+    }
+  },
+  {
+    "slug": "notebook-make-room",
+    "title": "Make room for unfinished things",
+    "summary": "Why a collection of fragments can be more useful than a polished manifesto.",
+    "content": "## Keep the fragments\n\nA paragraph, a diagram, a question: each can be the beginning of something useful. Finishing is a practice, but so is collecting.\n\nKeep a short list of things you might return to:\n\n- A problem you solved in an unexpected way.\n- A book you disagree with.\n- A place that changed how you think.\n\nTag your entries so that the connections have somewhere to gather.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-10-19T11:00:00Z",
+    "tags": ["starter-notebook", "notes", "practice"],
+    "metadata": {
+      "starter": "notebook"
+    }
+  }
+]
