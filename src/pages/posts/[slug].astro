@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/paths.js';
 import Layout from '../../layouts/Layout.astro';
 import { getPosts, formatDate, topicTags } from '../../lib/content.js';
 import { renderMarkdown } from '../../../lib/markdown.mjs';
@@ -22,7 +23,7 @@ const next = siblings[index + 1];
 
 <Layout title={post.title} description={post.summary}>
   <article class="article">
-    <a class="label" href="/">
+    <a class="label" href={withBase('/')}>
       ← All writing
     </a>
     <h1>{post.title}</h1>
@@ -35,18 +36,22 @@ const next = siblings[index + 1];
     <div class="prose" set:html={renderMarkdown(post.content)} />
     <div class="tags">
       {topicTags(post).map((tag) => (
-        <a href={`/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
+        <a href={withBase(`/tags/${encodeURIComponent(tag)}/`)}>{tag}</a>
       ))}
     </div>
     {(previous || next) && (
       <nav class="article-nav" aria-label="Series navigation">
         <span>
           {previous && (
-            <a href={`/posts/${previous.slug}/`}>← {previous.title}</a>
+            <a href={withBase(`/posts/${previous.slug}/`)}>
+              ← {previous.title}
+            </a>
           )}
         </span>
         <span>
-          {next && <a href={`/posts/${next.slug}/`}>{next.title} →</a>}
+          {next && (
+            <a href={withBase(`/posts/${next.slug}/`)}>{next.title} →</a>
+          )}
         </span>
       </nav>
     )}

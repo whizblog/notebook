@@ -382,3 +382,14 @@ footer {
     flex-direction: column;
   }
 }
+
+.demo-banner {
+  padding: 10px 22px;
+  text-align: center;
+  font:
+    13px/1.6 system-ui,
+    sans-serif;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}

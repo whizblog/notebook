@@ -6,6 +6,8 @@ A quiet, typography-first blog powered by Whiz headless mode.
 
 Build-time content fetching, archives, tag pages, RSS, sitemap, and a persistent light/dark toggle.
 
+[Live preview](https://whizblog.github.io/notebook/) · [All starters](https://whizblog.github.io/)
+
 ## Run locally
 
 Use Node **22.23.4 or newer** (see `.nvmrc`).
@@ -18,7 +20,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:4321`. Fixture mode uses original sample content from `content/fixtures.json`. No API key or signup is needed. These are working starters; hosted live demos are not provisioned by this repository.
+Open `http://localhost:4321`. Fixture mode uses original sample content from `content/fixtures.json`. No API key or signup is needed. [Try the live preview](https://whizblog.github.io/notebook/) or [browse the gallery](https://whizblog.github.io/).
 
 ## Connect Whiz
 
@@ -65,3 +67,15 @@ npm run build
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Code and original fixtures are covered by the [MIT licence](LICENSE). [Browse all Whiz starters](https://github.com/whizblog).
+
+## GitHub Pages preview
+
+The included `pages.yml` workflow publishes the fixture demo after Pages is enabled with **GitHub Actions** as its source. It needs no Whiz API key. Links and assets support the repository subpath through `BASE_PATH`.
+
+For a local Pages build:
+
+```bash
+WHIZ_SOURCE=fixtures PUBLIC_DEMO=1 BASE_PATH=/notebook SITE_URL=https://whizblog.github.io npm run build
+```
+
+Serve `dist/` below the same path. A root deployment can leave `BASE_PATH` unset.

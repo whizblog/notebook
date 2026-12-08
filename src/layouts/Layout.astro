@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths.js';
 import '../styles/global.css';
 import {
   title as siteTitle,
@@ -29,9 +30,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       rel="alternate"
       type="application/rss+xml"
       title={siteTitle}
-      href="/rss.xml"
+      href={withBase('/rss.xml')}
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       try {
         const theme = localStorage.getItem('whiz-theme');
@@ -41,18 +42,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
+    {import.meta.env.PUBLIC_DEMO === '1' && (
+      <aside class="demo-banner">
+        Live preview with sample content ·{' '}
+        <a href="https://whizblog.github.io/">Explore all Whiz starters</a>
+      </aside>
+    )}
     <a class="skip" href="#main">
       Skip to content
     </a>
     <div class="wrap">
       <header>
-        <a class="brand" href="/">
+        <a class="brand" href={withBase('/')}>
           {starter === 'devlog' ? '> devlog_' : 'notebook.'}
         </a>
         <nav aria-label="Main">
-          <a href="/archive/">Archive</a>
-          {starter === 'devlog' && <a href="/series/">Series</a>}
-          <a href="/rss.xml">RSS</a>
+          <a href={withBase('/archive/')}>Archive</a>
+          {starter === 'devlog' && <a href={withBase('/series/')}>Series</a>}
+          <a href={withBase('/rss.xml')}>RSS</a>
           <button
             class="theme"
             id="theme-toggle"

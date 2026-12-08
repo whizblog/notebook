@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths.js';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -7,7 +8,8 @@ import Layout from '../layouts/Layout.astro';
     <span class="eyebrow">404</span>
     <h1>A page turned.</h1>
     <p>
-      This entry is not here. <a href="/">Return to the notebook.</a>
+      This entry is not here.{' '}
+      <a href={withBase('/')}>Return to the notebook.</a>
     </p>
   </section>
 </Layout>
