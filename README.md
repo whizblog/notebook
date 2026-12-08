@@ -79,3 +79,7 @@ WHIZ_SOURCE=fixtures PUBLIC_DEMO=1 BASE_PATH=/notebook SITE_URL=https://whizblog
 ```
 
 Serve `dist/` below the same path. A root deployment can leave `BASE_PATH` unset.
+
+## Appearance
+
+Use the visible **Light** and **Dark** controls. The first visit follows the operating system; an explicit choice is saved for this starter and retained across pages and reloads. Theme controls work even when browser storage is unavailable. A `?theme=light` or `?theme=dark` URL temporarily selects a theme without overwriting a saved choice, which also lets gallery previews match their surrounding theme.
