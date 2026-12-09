@@ -1,33 +1,69 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Entry from '../components/Entry.astro';
 import { getPosts } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+import { renderMarkdown } from '../../lib/markdown.mjs';
 const posts = await getPosts();
 ---
 
 <Layout>
-  <section class="hero">
-    <span class="eyebrow">Field notes / independent publishing</span>
-    <h1>
-      A few words.<span class="intro-line">A little perspective.</span>
-    </h1>
-    <p>
-      Notes on making, noticing, and living with a little more intention. An
-      independent corner of the internet, powered by Whiz.
-    </p>
-    <div class="summary">
-      <span>{posts.length} entries</span>
-      <span>Markdown → Whiz → Notebook</span>
-    </div>
-  </section>
-  <section aria-label="Latest writing">
-    {posts.length ? (
-      posts.map((post) => <Entry post={post} />)
-    ) : (
-      <p class="empty">
-        No published entries yet. Publish a post with this starter's tag and
-        metadata, then rebuild.
+  <div class="reading-desk">
+    <aside class="reading-index">
+      <h1>Notebook</h1>
+      <label>
+        Find an essay
+        <input id="essay-search" type="search" />
+      </label>
+      <nav aria-label="Essays">
+        {posts.map((p, i) => (
+          <a
+            href={withBase('/posts/' + p.slug + '/')}
+            data-essay-link={p.slug}
+            aria-current={i === 0 ? 'page' : undefined}
+          >
+            <time>{p.date.slice(0, 10)}</time>
+            <strong>{p.title}</strong>
+          </a>
+        ))}
+      </nav>
+      <p id="essay-empty" hidden>
+        No matching essays.
       </p>
-    )}
-  </section>
+      <label>
+        <input id="saved-essays" type="checkbox" /> Reading list
+      </label>
+    </aside>
+    <div class="essay-reader">
+      <div class="task-tools reader-tools">
+        <button id="reader-focus" aria-pressed="false">
+          Focus mode
+        </button>
+        <label>
+          Text size
+          <select id="reader-size">
+            <option value="18">Standard</option>
+            <option value="21">Large</option>
+            <option value="24">Extra large</option>
+          </select>
+        </label>
+        <button id="save-essay" aria-pressed="false">
+          Save for later
+        </button>
+      </div>
+      {posts.map((p) => (
+        <article data-essay={p.slug}>
+          <time>{p.date.slice(0, 10)}</time>
+          <h2>{p.title}</h2>
+          <div class="prose" set:html={renderMarkdown(p.content)} />
+          <a href={withBase('/posts/' + p.slug + '/')}>Permanent link</a>
+        </article>
+      ))}
+      <output id="reading-position" aria-live="polite"></output>
+    </div>
+  </div>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>
